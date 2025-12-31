@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Apply Leave</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="navbar">
+        <h2>Apply for Leave</h2>
+        <div>
+            <a href="/employee/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="successMsg" style="display:none; text-align:center; margin-bottom:20px;">
+        <div class="glass-card">
+            <h3 style="color:#00f2fe;">✅ Leave Submitted Successfully</h3>
+        </div>
+    </div>
+
+    <div class="glass-card" style="max-width:420px;">
+        <form method="POST" action="/leave/apply">
+
+            <label>Leave Type</label>
+            <select name="leave_type" required>
+                <option value="">Select</option>
+                <option value="CASUAL">Casual</option>
+                <option value="SICK">Sick</option>
+                <option value="EARNED">Earned</option>
+            </select>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date" required>
+
+            <label>End Date</label>
+            <input type="date" name="end_date" required>
+
+            <label>Reason</label>
+            <input type="text" name="reason">
+
+            <button type="submit" class="btn-primary">Submit Leave</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success')) {
+        document.getElementById('successMsg').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

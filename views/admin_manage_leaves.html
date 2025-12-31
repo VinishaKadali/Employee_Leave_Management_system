@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Leave Requests</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .btn-danger {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .status-pending { color: #ffeb3b; }
+        .status-approved { color: #4caf50; }
+        .status-rejected { color: #ff5252; }
+    </style>
+</head>
+
+<body class="dashboard">
+
+    <!-- HEADER -->
+    <div class="navbar">
+        <h2>Admin Dashboard</h2>
+        <div>
+            <a href="/admin/dashboard">Back</a>
+            <a href="/admin/logout">Logout</a>
+        </div>
+    </div>
+
+    <h2 style="color:white; margin-bottom:20px;">Leave Requests</h2>
+
+    <div id="leaveList" class="card-grid"></div>
+
+<script>
+function formatDate(d) {
+    return new Date(d).toLocaleDateString();
+}
+
+fetch('/admin/manage-leaves-data')
+.then(res => res.json())
+.then(data => {
+
+    if (data.length === 0) {
+        document.getElementById('leaveList').innerHTML =
+            '<p style="color:white;">No leave requests found.</p>';
+        return;
+    }
+
+    let html = '';
+
+    data.forEach(l => {
+        let statusClass =
+            l.status === 'APPROVED' ? 'status-approved' :
+            l.status === 'REJECTED' ? 'status-rejected' :
+            'status-pending';
+
+        html += `
+            <div class="glass-card">
+                <h3>${l.full_name}</h3>
+
+                <p>
+                    <b>${l.leave_type}</b><br>
+                    ${formatDate(l.start_date)} → ${formatDate(l.end_date)}
+                </p>
+
+                <p><i>${l.reason || 'No reason provided'}</i></p>
+
+
+                <p>Status:
+                    <b class="${statusClass}">${l.status}</b>
+                </p>
+
+                ${l.status === 'PENDING' ? `
+                <form method="POST" action="/admin/leave-action">
+                    <input type="hidden" name="leaveId" value="${l.leave_id}">
+                    <button type="submit" name="status" value="APPROVED" class="btn-primary">
+                        Approve
+                    </button>
+                    <button type="submit" name="status" value="REJECTED" class="btn-danger">
+                        Reject
+                    </button>
+                </form>
+                ` : ''}
+            </div>
+        `;
+    });
+
+    document.getElementById('leaveList').innerHTML = html;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leave History</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #2b2b2b, #000);
+            color: white;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body>
+
+<h2 class="mb-4">Leave History</h2>
+
+<div class="glass">
+    <table class="table table-dark table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Leave Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="leaveTable">
+            <tr>
+                <td colspan="4" class="text-center">Loading...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/employee/dashboard" class="btn btn-outline-light mt-3">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+<script>
+fetch('/leave/history-data')
+    .then(res => res.json())
+    .then(data => {
+        const table = document.getElementById('leaveTable');
+        table.innerHTML = '';
+
+        if (data.length === 0) {
+            table.innerHTML = `<tr>
+                <td colspan="4" class="text-center">No leave records found</td>
+            </tr>`;
+            return;
+        }
+
+        data.forEach(l => {
+            table.innerHTML += `
+                <tr>
+                    <td>${l.leave_type}</td>
+                    <td>${l.start_date}</td>
+                    <td>${l.end_date}</td>
+                    <td>
+                        <span class="badge bg-${l.status === 'APPROVED' ? 'success' :
+                        l.status === 'REJECTED' ? 'danger' : 'warning'}">
+                            ${l.status}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        });
+    });
+</script>
+
+</body>
+</html>

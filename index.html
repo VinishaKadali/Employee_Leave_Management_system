@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Leave Management System</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🔥 BODY BACKGROUND IMAGE + COLOR BLEND */
+        body {
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(106, 17, 203, 0.55),
+                    rgba(37, 117, 252, 0.85)
+                ),
+                url("/images/bg.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(18px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.25);
+        }
+
+        /* ===== GLOW HEADING ===== */
+        /* ===== CONTROLLED GLOW HEADING ===== */
+.glow-text {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    /* 🔥 BLACK BORDER FOR EACH LETTER */
+    -webkit-text-stroke: 1.3px #000;
+    color: #ffffff;
+
+    /* 🌈 SOFT GLOW (NOT OVER) */
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.6),
+        0 0 12px rgba(180, 120, 255, 0.6);
+
+    animation: colorGlow 6s linear infinite;
+}
+
+@keyframes colorGlow {
+    0% {
+        text-shadow:
+            0 0 8px rgba(160, 90, 255, 0.8),
+            0 0 16px rgba(160, 90, 255, 0.9);
+    }
+    33% {
+        text-shadow:
+            0 0 8px rgba(160, 90, 255, 0.8),
+            0 0 16px rgba(160, 90, 255, 0.9);
+    }
+66% {
+        text-shadow:
+            0 0 8px rgba(255, 120, 200, 0.8),
+            0 0 16px rgba(255, 120, 200, 0.9);
+    }
+    100% {
+        text-shadow:
+            0 0 8px rgba(160, 90, 255, 0.8),
+            0 0 16px rgba(160, 90, 255, 0.9);
+    }
+}
+
+
+        /* ===== BUTTONS ===== */
+        .role-btn {
+            width: 200px;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: 0.4s;
+        }
+
+        .role-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 100px 20px;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+       .feature-card {
+    border-radius: 16px;
+    padding: 30px;
+    background: #ffffff;
+
+    /* 🔲 DARK BORDER */
+    border: 1.5px solid rgba(0, 0, 0, 0.25);
+
+    /* ⬛ DARK SHADOW */
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25),
+        0 20px 40px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.4s ease;
+}
+
+
+        .feature-card:hover {
+    transform: translateY(-12px);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.35),
+        0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="glass-box">
+        <h1 class="glow-text">Employee Leave Management System</h1>
+        <p class="mt-3 fs-5">Select your role to continue</p>
+
+        <div class="d-flex justify-content-center gap-4 mt-4 flex-wrap">
+            <a href="/employee/auth" class="btn btn-info text-dark role-btn fw-semibold">Employee</a>
+            <a href="/admin/login" class="btn btn-warning text-dark role-btn fw-semibold">Admin</a>
+        </div>
+
+        <a href="#features" class="d-block mt-5 text-white text-decoration-none">
+            ↓ Scroll to see features
+        </a>
+    </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section id="features" class="features">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Key Features</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <h4>Leave Requests</h4>
+                    <p>Employees can apply, track and manage leave requests easily.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <h4>Admin Approval</h4>
+                    <p>Admins can approve or reject leave requests instantly.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <h4>Secure Login</h4>
+                    <p>Role-based authentication with secure sessions.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <h4>Leave History</h4>
+                    <p>Complete leave history with status tracking.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <h4>Dashboard</h4>
+                    <p>Clean and responsive dashboard UI.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <h4>Responsive Design</h4>
+                    <p>Works perfectly on mobile, tablet & desktop.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

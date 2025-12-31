@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Optional: Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-bg">
+
+<div class="auth-container">
+
+    <div class="glass-card">
+        <h2>Admin Login</h2>
+        <p class="auth-subtitle">Login as Administrator</p>
+
+        <form method="POST" action="/admin/login">
+
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Admin Email" 
+                required
+            >
+
+            <input 
+                type="password" 
+                name="password" 
+                placeholder="Password" 
+                required
+            >
+
+            <button type="submit" class="btn-primary">
+                Login
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
